@@ -1,0 +1,13 @@
+{
+  "name": "clerk-webhook-receiver",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Clerk webhook receiver sample with Svix signature verification and tests.",
+  "main": "handler.js",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "svix": "^1.0.0"
+  }
+}
