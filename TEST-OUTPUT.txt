@@ -1,0 +1,14 @@
+$ npm install svix
+$ node test.js
+PASS valid user.created applies once and stores profile
+PASS duplicate delivery returns duplicate without mutating store
+PASS replayed timestamp outside window is rejected
+PASS tampered body fails verification and does not mutate
+PASS user.updated refreshes profile fields
+PASS out-of-order older update is ignored
+PASS user.deleted soft-deletes the record
+PASS event for unknown user update creates row (upsert)
+PASS missing signing secret throws configuration error
+PASS garbage signature is rejected
+
+10/10 PASS
