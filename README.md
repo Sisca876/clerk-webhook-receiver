@@ -7,14 +7,15 @@ See [ARTICLE.md](ARTICLE.md) for the full write-up.
 ## Files
 
 - `handler.js` — `handleWebhook` / `verifyAndParse` / `applyEvent` / `createReceiver`, plus an Express adapter (`clerkWebhookMiddleware`).
-- `test.js` — ten cases: valid signature applies the event, a duplicate delivery is a no-op, an expired timestamp is rejected, a tampered body fails, `user.deleted` soft-deletes the row, an out-of-order update does not overwrite a newer one, a body re-serialized after parsing fails verification, a bad secret is rejected, and the Express middleware returns 400 on a bad signature and 200 on a good one.
+- `test.js` — ten cases (10/10 PASS): a valid `user.created` applies once and stores the profile, a duplicate delivery returns `duplicate` without mutating the store, a replayed timestamp outside the window is rejected, a tampered body fails verification without mutating, `user.updated` refreshes profile fields, an out-of-order older update is ignored, `user.deleted` soft-deletes the record, an update for an unknown user creates the row (upsert), a missing signing secret throws a configuration error, and a garbage signature is rejected.
 - `ARTICLE.md` — the accompanying article.
 - `TEST-OUTPUT.txt` — captured test output.
+- `package.json` — declares the `svix` dependency; CI installs it with `npm install svix`.
 
 ## Run the tests
 
 ```sh
-npm install
+npm install svix
 node test.js
 ```
 
